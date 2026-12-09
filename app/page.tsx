@@ -106,7 +106,7 @@ export default function Home() {
             <div className="form-heading"><span>РАССКАЖИТЕ О ПРОЕКТЕ</span><span>ЗАПОЛНЕНИЕ / 2 МИН</span></div>
             <label>ВАШЕ ИМЯ<input required name="name" minLength={2} maxLength={80} placeholder="Как к вам обращаться" autoComplete="name" /></label>
             <label>ТЕЛЕФОН<input required name="phone" type="tel" maxLength={30} placeholder="+7 (___) ___-__-__" autoComplete="tel" /></label>
-            <label>НАПРАВЛЕНИЕ<select name="service" defaultValue="" required><option value="" disabled>Выберите вид работ</option><option>Демонтаж</option><option>Электромонтаж</option><option>Отделочные работы</option><option>Несколько видов работ</option><option>Другое</option></select></label>
+            <label>НАПРАВЛЕНИЕ<select name="service" defaultValue="" required><option value="" disabled>Выберите вид работ</option><option>Демонтаж</option><option>Строительные работы</option><option>Отделочные работы</option><option>Монтаж и сборка</option><option>Несколько видов работ</option><option>Другое</option></select></label>
             <label>ДЕТАЛИ ПРОЕКТА<textarea name="message" rows={3} maxLength={3000} placeholder="Адрес, площадь, сроки и другие детали" /></label>
             <label className="upload-field">ПРИЛОЖИТЬ ФОТО ИЛИ ПЛАН<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" /></label>
             <label className="trap-field" aria-hidden="true">Не заполняйте это поле<input name="website" tabIndex={-1} autoComplete="off" /></label>
