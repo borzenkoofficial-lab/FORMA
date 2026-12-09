@@ -5,6 +5,7 @@ import { useState } from "react";
 const services = [
   {
     number: "01",
+    slug: "demontazh",
     title: "Демонтаж",
     description: "Стяжка, стены, перегородки, напольные покрытия и полный демонтаж отделки.",
     tags: ["Стяжка и бетон", "Стены и перегородки", "Отделка"],
@@ -12,6 +13,7 @@ const services = [
   },
   {
     number: "02",
+    slug: "elektromontazh",
     title: "Электромонтаж",
     description: "Прокладка кабеля, сборка и монтаж электрощитов, розетки и освещение.",
     tags: ["Электрощиты", "Кабельные линии", "Электрика под ключ"],
@@ -19,6 +21,7 @@ const services = [
   },
   {
     number: "03",
+    slug: "otdelka",
     title: "Отделочные работы",
     description: "Подготовка поверхностей, грунтование, покраска стен и укладка ламината.",
     tags: ["Покраска", "Грунтовка", "Ламинат"],
@@ -112,7 +115,7 @@ export default function Home() {
               <h3>{services[activeService].title}</h3>
               <p>{services[activeService].description}</p>
               <div className="service-tags">{services[activeService].tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-              <a href="#contacts" className="text-link">Обсудить задачу <ArrowUpRight /></a>
+              <div className="service-actions"><a href={"/services/" + services[activeService].slug} className="text-link">Подробнее об услуге <ArrowUpRight /></a><a href="#contacts" className="service-discuss">Обсудить задачу</a></div>
             </div>
           </div>
         </div>
