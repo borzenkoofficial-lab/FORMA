@@ -3,41 +3,18 @@
 import { useState, type FormEvent } from "react";
 
 const services = [
-  {
-    number: "01",
-    slug: "demontazh",
-    title: "Демонтаж",
-    description: "Стяжка, стены, перегородки, напольные покрытия и полный демонтаж отделки.",
-    tags: ["Стяжка и бетон", "Стены и перегородки", "Отделка"],
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85"
-  },
-  {
-    number: "02",
-    slug: "elektromontazh",
-    title: "Электромонтаж",
-    description: "Прокладка кабеля, сборка и монтаж электрощитов, розетки и освещение.",
-    tags: ["Электрощиты", "Кабельные линии", "Электрика под ключ"],
-    image: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1400&q=85"
-  },
-  {
-    number: "03",
-    slug: "otdelka",
-    title: "Отделочные работы",
-    description: "Подготовка поверхностей, грунтование, покраска стен и укладка ламината.",
-    tags: ["Покраска", "Грунтовка", "Ламинат"],
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
-  }
+  { number: "01", slug: "demontazh", title: "Демонтаж", lead: "Аккуратно разбираем то, что должно уступить место новому.", detail: "Стяжка, бетон, стены, перегородки и полный демонтаж отделки.", image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85", tags: ["Бетон и стяжка", "Стены и перегородки", "Демонтаж отделки"] },
+  { number: "02", slug: "elektromontazh", title: "Электромонтаж", lead: "Продумываем и выполняем инженерную часть пространства.", detail: "Кабельные линии, электрощиты, розетки и освещение.", image: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1400&q=85", tags: ["Кабельные линии", "Электрощиты", "Освещение"] },
+  { number: "03", slug: "otdelka", title: "Отделка", lead: "Доводим помещение до чистого, аккуратного результата.", detail: "Подготовка поверхностей, покраска и укладка напольных покрытий.", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85", tags: ["Подготовка", "Покраска", "Напольные покрытия"] }
 ];
 
 const projects = [
-  { title: "Демонтаж помещений", type: "ДЕМОНТАЖ", area: "Коммерческие и частные объекты", image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Подготовка основания", type: "ДЕМОНТАЖ / ПОДГОТОВКА", area: "Полы и бетонные основания", image: "https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=1200&q=85" },
-  { title: "Монтаж и отделка", type: "ОТДЕЛКА", area: "Внутренние работы", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" }
+  { title: "Демонтаж помещений", type: "ДЕМОНТАЖ", image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1500&q=85" },
+  { title: "Подготовка основания", type: "ПОДГОТОВКА", image: "https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=1000&q=85" },
+  { title: "Внутренняя отделка", type: "ОТДЕЛКА", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85" }
 ];
 
-function ArrowUpRight() {
-  return <span aria-hidden="true" className="arrow">↗</span>;
-}
+function Arrow() { return <span aria-hidden="true" className="arrow-mark">↗</span>; }
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -57,146 +34,90 @@ export default function Home() {
       setFormSent(true);
     } catch (error) {
       setFormError(error instanceof Error ? error.message : "Ошибка отправки. Попробуйте ещё раз.");
-    } finally {
-      setFormSending(false);
-    }
+    } finally { setFormSending(false); }
   }
 
   const closeMenu = () => setMenuOpen(false);
+  const active = services[activeService];
 
   return (
     <main>
-      <header className="header">
-        <a className="wordmark" href="#top" onClick={closeMenu} aria-label="FORMA — на главную">FORMA<span>.</span></a>
-        <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Основная навигация">
-          <a href="#services" onClick={closeMenu}>Услуги</a>
-          <a href="#approach" onClick={closeMenu}>Подход</a>
-          <a href="#projects" onClick={closeMenu}>Объекты</a>
-          <a href="#contacts" onClick={closeMenu}>Контакты</a>
+      <header className="site-header">
+        <a className="brand" href="#top" onClick={closeMenu}>forma<span>®</span></a>
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} aria-expanded={menuOpen}><span /><span /></button>
+        <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Основная навигация">
+          <a href="#services" onClick={closeMenu}>Направления</a><a href="#about" onClick={closeMenu}>О подходе</a><a href="#work" onClick={closeMenu}>Практика</a>
         </nav>
-        <div className="header-right">
-          <span className="header-location"><i /> Москва и область</span>
-          <a className="header-cta" href="#contacts">Обсудить объект <ArrowUpRight /></a>
-        </div>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} aria-expanded={menuOpen}>
-          <span /><span />
-        </button>
+        <div className="header-end"><span className="header-city">Москва · Московская область</span><a className="header-contact" href="#contact">Обсудить проект <Arrow /></a></div>
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-image" />
-        <div className="hero-shade" />
-        <div className="hero-topline">
-          <span>СТРОИТЕЛЬНАЯ БРИГАДА / МОСКВА</span>
-          <span>РАБОТАЕМ НАПРЯМУЮ С ЗАКАЗЧИКОМ</span>
+        <div className="hero-copy">
+          <div className="overline"><span className="overline-dot" /> СТРОИТЕЛЬНАЯ КОМАНДА / МОСКВА</div>
+          <h1>Пространство<br />начинается <i>с дела.</i></h1>
+          <p className="hero-lead">Демонтаж, электромонтаж и отделочные работы. Работаем своей командой — от первого осмотра до завершения работ.</p>
+          <div className="hero-actions"><a className="button-primary" href="#contact">Обсудить задачу <Arrow /></a><a className="quiet-link" href="#services">Наши направления <span>↓</span></a></div>
+          <div className="hero-footnote"><span>01 — 03</span><span>СВОЯ БРИГАДА. ПРЯМОЙ КОНТАКТ.</span></div>
         </div>
-        <div className="hero-content">
-          <p className="eyebrow"><span className="eyebrow-line" /> СВОЯ КОМАНДА. СВОЯ ОТВЕТСТВЕННОСТЬ.</p>
-          <h1>НЕ ПЕРЕДАЁМ<br />ЗАКАЗЫ. <em>ДЕЛАЕМ</em><br />САМИ<span className="orange-dot">.</span></h1>
-          <div className="hero-bottom">
-            <p className="hero-description">Демонтаж, электромонтаж и отделочные работы.<br />Вы общаетесь напрямую с теми, кто выполняет работу.</p>
-            <a className="round-link" href="#services" aria-label="Посмотреть услуги"><span>↓</span></a>
+        <div className="hero-visual">
+          <div className="hero-photo" />
+          <div className="photo-caption"><span>FORMA / WORK IN PROGRESS</span><span>МОСКВА, 2026</span></div>
+          <div className="hero-stamp"><span>F</span><small>FORM<br/>FOLLOWS<br/>FUNCTION</small></div>
+        </div>
+      </section>
+
+      <section className="intro-band">
+        <p>НЕ ПОСРЕДНИКИ.<br/><em>НЕ ПЕРЕДАЁМ ЗАКАЗЫ.</em></p>
+        <div><span className="intro-line" /><p>Вы общаетесь напрямую с командой, которая оценивает объём, организует процесс и выполняет работу на объекте.</p></div>
+      </section>
+
+      <section className="services-section section-wrap" id="services">
+        <div className="section-top"><div><span className="section-index">01 / НАПРАВЛЕНИЯ</span><h2>Что мы<br/><i>делаем.</i></h2></div><p className="section-note">Три основных направления.<br/>Один принцип — отвечать за свою работу.</p></div>
+        <div className="services-showcase">
+          <div className="service-selector">
+            {services.map((service, index) => <button key={service.number} className={activeService === index ? "service-choice selected" : "service-choice"} onMouseEnter={() => setActiveService(index)} onFocus={() => setActiveService(index)} onClick={() => setActiveService(index)}><span>{service.number}</span><strong>{service.title}</strong><Arrow /></button>)}
+            <div className="service-selector-note">ВЫБЕРИТЕ НАПРАВЛЕНИЕ<br/>ЧТОБЫ УЗНАТЬ ПОДРОБНОСТИ</div>
           </div>
-        </div>
-        <div className="hero-index"><span>01</span><span className="index-line" /><span>04</span></div>
-        <div className="hero-note">ОТ ПЕРВОГО ВЫЕЗДА<br />ДО СДАЧИ ОБЪЕКТА</div>
-      </section>
-
-      <section className="proof-strip">
-        <div className="proof-intro">КАК МЫ РАБОТАЕМ</div>
-        <div className="proof-item"><b>01</b><span>Прямой контакт<br />с исполнителями</span></div>
-        <div className="proof-item"><b>02</b><span>Личное участие<br />на объекте</span></div>
-        <div className="proof-item"><b>03</b><span>Контроль каждого<br />этапа работ</span></div>
-        <div className="proof-item"><b>04</b><span>Ответственность<br />за результат</span></div>
-      </section>
-
-      <section className="section services-section" id="services">
-        <div className="section-heading">
-          <div><p className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> ЧТО МЫ ДЕЛАЕМ</p><h2>РАБОТЫ,<br /><em>КОТОРЫЕ</em> МЫ<br />ВЫПОЛНЯЕМ.</h2></div>
-          <p className="section-aside">Основные направления нашей работы.<br />Без лишних звеньев между вами<br />и мастерами на объекте.</p>
-        </div>
-        <div className="services-layout">
-          <div className="service-list">
-            {services.map((service, index) => (
-              <button className={activeService === index ? "service-row active" : "service-row"} key={service.number} onMouseEnter={() => setActiveService(index)} onFocus={() => setActiveService(index)} onClick={() => setActiveService(index)}>
-                <span className="service-number">{service.number}</span>
-                <span className="service-title">{service.title}</span>
-                <span className="service-arrow"><ArrowUpRight /></span>
-              </button>
-            ))}
-          </div>
-          <div className="service-feature" key={services[activeService].number}>
-            <div className="service-photo" style={{ backgroundImage: "url('" + services[activeService].image + "')" }} />
-            <div className="service-feature-overlay" />
-            <div className="service-feature-content">
-              <span className="service-kicker">НАПРАВЛЕНИЕ / {services[activeService].number}</span>
-              <h3>{services[activeService].title}</h3>
-              <p>{services[activeService].description}</p>
-              <div className="service-tags">{services[activeService].tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-              <div className="service-actions"><a href={"/services/" + services[activeService].slug} className="text-link">Подробнее об услуге <ArrowUpRight /></a><a href="#contacts" className="service-discuss">Обсудить задачу</a></div>
-            </div>
-          </div>
+          <article className="service-feature" key={active.number}>
+            <div className="service-feature-image" style={{ backgroundImage: "url('" + active.image + "')" }} />
+            <div className="service-feature-shade" />
+            <div className="service-feature-info"><span className="feature-number">НАПРАВЛЕНИЕ {active.number}</span><h3>{active.title}</h3><p>{active.detail}</p><div className="feature-tags">{active.tags.map(tag => <span key={tag}>{tag}</span>)}</div><a href={"/services/" + active.slug}>Смотреть услугу <Arrow /></a></div>
+          </article>
         </div>
       </section>
 
-      <section className="statement" id="approach">
-        <div className="statement-top"><span>02 / НАШ ПОДХОД</span><span>FORMA — РАБОТАЕМ ЛИЧНО</span></div>
-        <p className="statement-label">НЕ АГРЕГАТОР. НЕ ПОСРЕДНИК.</p>
-        <h2>ВЫ ЗНАЕТЕ,<br />КТО <em>ДЕЛАЕТ</em><br />ВАШ ОБЪЕКТ<span>.</span></h2>
-        <div className="statement-bottom"><p>Мы — частная бригада. Сами выезжаем на объект, оцениваем объём работ, организуем процесс и выполняем задачи своей командой.</p><a href="#contacts" className="statement-link">ПОЗНАКОМИТЬСЯ И ОБСУДИТЬ ОБЪЕКТ <ArrowUpRight /></a></div>
+      <section className="manifesto" id="about">
+        <div className="manifesto-top"><span>02 / ПОДХОД</span><span>РАБОТАЕМ ЛИЧНО</span></div>
+        <div className="manifesto-main"><span className="manifesto-mark">F.</span><h2>Мы отвечаем<br/>за то, что <i>делаем.</i></h2><p>Не собираем заявки для перепродажи. Сами приезжаем на объект, разбираемся в задаче, формируем состав работ и ведём процесс своей командой.</p></div>
+        <div className="principles"><div><b>01</b><span>Прямой контакт<br/>с исполнителями</span></div><div><b>02</b><span>Личное участие<br/>на объекте</span></div><div><b>03</b><span>Понятный объём<br/>и этапы работ</span></div><div><b>04</b><span>Контроль<br/>результата</span></div></div>
       </section>
 
-      <section className="section projects-section" id="projects">
-        <div className="section-heading projects-heading">
-          <div><p className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> ПРАКТИКА, А НЕ ОБЕЩАНИЯ</p><h2>НАШИ<br /><em>ОБЪЕКТЫ.</em></h2></div>
-          <p className="section-aside">Показываем реальные работы,<br />процесс и результат. Здесь будут<br />наши фотографии с объектов.</p>
-        </div>
-        <div className="project-grid">
-          {projects.map((project, index) => (
-            <article className={"project-card project-" + index} key={project.title}>
-              <div className="project-image" style={{ backgroundImage: "url('" + project.image + "')" }}><span className="project-number">0{index + 1}</span><span className="project-open"><ArrowUpRight /></span></div>
-              <div className="project-meta"><span>{project.type}</span><span>{project.area}</span></div>
-              <h3>{project.title}</h3>
-            </article>
-          ))}
-        </div>
-        <p className="projects-disclaimer">Фотографии на этом этапе — визуальные заглушки. Перед публикацией заменим их реальными фотографиями вашей бригады и объектов.</p>
+      <section className="work-section section-wrap" id="work">
+        <div className="section-top"><div><span className="section-index">03 / ПРАКТИКА</span><h2>Работа<br/><i>в деталях.</i></h2></div><p className="section-note">Здесь будет портфолио реальных объектов<br/>и фотографий нашей команды.</p></div>
+        <div className="work-grid">{projects.map((project, index) => <article className={"work-card work-card-" + index} key={project.title}><div className="work-image" style={{ backgroundImage: "url('" + project.image + "')" }}><span>0{index + 1}</span></div><div className="work-meta"><span>{project.type}</span><span>ПРИМЕР НАПРАВЛЕНИЯ</span></div><h3>{project.title}</h3></article>)}</div>
+        <p className="work-disclaimer">Изображения используются как временные визуальные материалы и не являются подтверждением выполненных FORMA объектов. Перед публикацией заменим их реальными фотографиями.</p>
       </section>
 
-      <section className="contact-section" id="contacts">
-        <div className="contact-left">
-          <p className="eyebrow"><span className="eyebrow-line" /> ЕСТЬ ЗАДАЧА?</p>
-          <h2>ДАВАЙТЕ<br /><em>ОБСУДИМ</em><br />ОБЪЕКТ<span>.</span></h2>
-          <p className="contact-copy">Расскажите, что нужно сделать. Можно сразу приложить фотографии или план — так мы быстрее поймём задачу.</p>
-          <div className="contact-location"><span className="location-dot" /> МОСКВА И МОСКОВСКАЯ ОБЛАСТЬ</div>
-        </div>
-        <form className="contact-form" onSubmit={handleLeadSubmit}>
-          {formSent ? (
-            <div className="form-success"><span>✓</span><h3>ЗАЯВКА ОТПРАВЛЕНА</h3><p>Данные переданы команде FORMA. Мы свяжемся с вами по указанному телефону.</p><button type="button" onClick={() => setFormSent(false)}>Отправить ещё одну заявку</button></div>
-          ) : (
-            <>
-              <label>КАК К ВАМ ОБРАЩАТЬСЯ<input required name="name" minLength={2} maxLength={80} placeholder="Ваше имя" autoComplete="name" /></label>
-              <label>ТЕЛЕФОН<input required name="phone" type="tel" maxLength={30} placeholder="+7 (___) ___-__-__" autoComplete="tel" /></label>
-              <label>ЧТО НУЖНО СДЕЛАТЬ<select name="service" defaultValue="" required><option value="" disabled>Выберите направление</option><option>Демонтаж</option><option>Электромонтаж</option><option>Отделочные работы</option><option>Несколько видов работ</option><option>Другое</option></select></label>
-              <label>КОРОТКО О ЗАДАЧЕ<textarea name="message" rows={3} maxLength={3000} placeholder="Адрес, площадь, сроки и детали объекта" /></label>
-              <label className="file-field">ФОТОГРАФИИ ИЛИ ПЛАН ОБЪЕКТА<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" /></label>
-              <label className="honeypot" aria-hidden="true">Не заполняйте это поле<input name="website" tabIndex={-1} autoComplete="off" /></label>
-              <label className="consent-field"><input type="checkbox" name="consent" value="yes" required /> <span>Согласен(на) на обработку персональных данных для ответа на заявку.</span></label>
-              {formError && <p className="form-error" role="alert">{formError}</p>}
-              <button className="submit-button" type="submit" disabled={formSending}>{formSending ? "Отправляем…" : "Отправить заявку"} <ArrowUpRight /></button>
-              <p className="form-note">Не прикладывайте документы с платёжными данными и другой конфиденциальной информацией. Перед публичным запуском добавим политику оператора с его юридическими реквизитами.</p>
-            </>
-          )}
+      <section className="contact-section" id="contact">
+        <div className="contact-intro"><span className="section-index">04 / СВЯЗЬ</span><h2>Есть<br/><i>задача?</i></h2><p>Расскажите о проекте. Мы уточним детали и договоримся об осмотре объекта.</p><div className="contact-location"><span /> МОСКВА И МОСКОВСКАЯ ОБЛАСТЬ</div></div>
+        <form className="lead-form" onSubmit={handleLeadSubmit}>
+          {formSent ? <div className="form-success"><span className="success-icon">✓</span><h3>Спасибо.<br/>Заявка отправлена.</h3><p>Данные переданы команде FORMA. Мы свяжемся с вами по указанному телефону.</p><button type="button" onClick={() => setFormSent(false)}>Отправить ещё одну заявку</button></div> : <>
+            <div className="form-heading"><span>РАССКАЖИТЕ О ПРОЕКТЕ</span><span>ЗАПОЛНЕНИЕ / 2 МИН</span></div>
+            <label>ВАШЕ ИМЯ<input required name="name" minLength={2} maxLength={80} placeholder="Как к вам обращаться" autoComplete="name" /></label>
+            <label>ТЕЛЕФОН<input required name="phone" type="tel" maxLength={30} placeholder="+7 (___) ___-__-__" autoComplete="tel" /></label>
+            <label>НАПРАВЛЕНИЕ<select name="service" defaultValue="" required><option value="" disabled>Выберите вид работ</option><option>Демонтаж</option><option>Электромонтаж</option><option>Отделочные работы</option><option>Несколько видов работ</option><option>Другое</option></select></label>
+            <label>ДЕТАЛИ ПРОЕКТА<textarea name="message" rows={3} maxLength={3000} placeholder="Адрес, площадь, сроки и другие детали" /></label>
+            <label className="upload-field">ПРИЛОЖИТЬ ФОТО ИЛИ ПЛАН<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" /></label>
+            <label className="trap-field" aria-hidden="true">Не заполняйте это поле<input name="website" tabIndex={-1} autoComplete="off" /></label>
+            <label className="consent"><input type="checkbox" name="consent" value="yes" required/><span>Согласен(на) на обработку персональных данных для ответа на заявку.</span></label>
+            {formError && <p className="form-error" role="alert">{formError}</p>}
+            <button className="form-submit" type="submit" disabled={formSending}>{formSending ? "Отправляем…" : "Отправить заявку"} <Arrow /></button>
+            <p className="form-legal">Не прикладывайте документы с платёжными данными и конфиденциальной информацией. Политика обработки данных будет опубликована с реквизитами оператора перед запуском.</p>
+          </>}
         </form>
       </section>
 
-      <footer className="footer">
-        <a className="wordmark footer-logo" href="#top">FORMA<span>.</span></a>
-        <span>ЧАСТНАЯ СТРОИТЕЛЬНАЯ БРИГАДА</span>
-        <span>МОСКВА / МОСКОВСКАЯ ОБЛАСТЬ</span>
-        <a href="#top" className="back-top">НАВЕРХ ↑</a>
-        <small>© {new Date().getFullYear()} FORMA. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</small>
-      </footer>
+      <footer className="site-footer"><a className="brand footer-brand" href="#top">forma<span>®</span></a><span>СТРОИТЕЛЬНАЯ КОМАНДА</span><span>МОСКВА · МОСКОВСКАЯ ОБЛАСТЬ</span><a href="#top" className="to-top">В НАЧАЛО ↑</a><small>© {new Date().getFullYear()} FORMA. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</small></footer>
     </main>
   );
 }
