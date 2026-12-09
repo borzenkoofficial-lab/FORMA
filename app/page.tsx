@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 const services = [
   {
@@ -46,7 +46,7 @@ export default function Home() {
   const [formSending, setFormSending] = useState(false);
   const [formError, setFormError] = useState("");
 
-  async function handleLeadSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleLeadSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormSending(true);
     setFormError("");
