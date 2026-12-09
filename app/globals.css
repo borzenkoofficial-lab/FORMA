@@ -122,3 +122,26 @@ button,a{-webkit-tap-highlight-color:transparent}
  .service-scope-row h3{font-size:20px}
  .service-page-bottom{padding:72px 6%;grid-template-columns:1fr;gap:28px}
 }
+
+/* FORMA refinement — architectural grid, precise motion and responsive service rhythm */
+.site-header{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hero-visual{isolation:isolate}
+.hero-visual::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.13) 1px,transparent 1px);background-size:25% 25%;mix-blend-mode:soft-light;opacity:.5}
+.hero-visual::after{content:"";position:absolute;z-index:2;right:0;top:0;width:5px;height:24%;background:var(--accent)}
+.hero-photo{filter:saturate(.72) contrast(1.04)}
+.photo-caption{z-index:3}
+.hero-stamp{z-index:4}
+.overline-dot,.contact-location span{box-shadow:0 0 0 5px rgba(242,103,50,.12)}
+.service-choice:focus-visible,.button-primary:focus-visible,.header-contact:focus-visible,.quiet-link:focus-visible,.service-feature-info>a:focus-visible,.form-submit:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.service-feature{min-height:520px}
+.service-feature-image{filter:saturate(.78)}
+.service-feature-info>a{transition:color .2s,border-color .2s}
+.service-feature-info>a:hover{color:#ff9a70;border-color:#ff9a70}
+.work-image{transition:filter .35s}
+.work-card:hover .work-image{filter:saturate(1.08)}
+.work-card:hover .work-image:after{background:linear-gradient(180deg,#00000038,transparent 42%)}
+.form-submit .arrow-mark{transition:transform .2s}
+.lead-form input:focus-visible,.lead-form select:focus-visible,.lead-form textarea:focus-visible{outline:2px solid rgba(242,103,50,.35);outline-offset:3px}
+@media(min-width:1200px){.hero{min-height:740px}.hero-visual{height:590px}.services-showcase{grid-template-columns:.7fr 1.3fr}.service-feature{min-height:560px}}
+@media(max-width:700px){.hero-visual::before{background-size:33.333% 25%;opacity:.35}.service-feature{min-height:455px}.service-selector{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.service-choice{grid-template-columns:25px 1fr 16px;gap:7px;padding:17px 5px;border-bottom:1px solid var(--line)}.service-choice strong{font-size:clamp(16px,4.2vw,21px)}.service-choice .arrow-mark{font-size:14px}.service-choice.selected{padding-left:8px}.service-feature-info>p{max-width:320px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
