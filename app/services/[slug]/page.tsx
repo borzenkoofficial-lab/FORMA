@@ -11,13 +11,13 @@ const services = {
     scope: ["Демонтаж стяжки и бетонных оснований", "Разбор стен и перегородок", "Снятие напольных покрытий", "Демонтаж старой отделки"],
     note: "Состав работ, технология и последовательность определяются после осмотра объекта и согласования задачи."
   },
-  elektromontazh: {
+  stroitelstvo: {
     number: "02",
-    title: "Электромонтаж",
-    lead: "Электромонтажные работы в помещениях: прокладка кабельных линий, монтаж электрощитов, розеток и освещения.",
-    image: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=2000&q=85",
-    scope: ["Прокладка кабельных линий", "Сборка и монтаж электрощитов", "Монтаж розеток и выключателей", "Установка освещения"],
-    note: "Техническое решение и объём электромонтажных работ согласуются по проекту или после обследования объекта."
+    title: "Строительные работы",
+    lead: "Общестроительные и монтажные задачи для помещений и коммерческих объектов — в рамках согласованного состава работ.",
+    image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=85",
+    scope: ["Общестроительные работы", "Монтажные работы", "Подготовка помещений и оснований", "Комплекс задач по согласованному перечню"],
+    note: "Точный состав работ, материалы и последовательность фиксируются после обсуждения задачи и осмотра объекта."
   },
   otdelka: {
     number: "03",
@@ -26,6 +26,14 @@ const services = {
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85",
     scope: ["Подготовка и грунтование поверхностей", "Покраска стен", "Укладка ламината", "Подготовительные отделочные работы"],
     note: "Перечень операций, материалы и требования к финишному качеству фиксируются до начала работ."
+  },
+  sborka: {
+    number: "04",
+    title: "Монтаж и сборка",
+    lead: "Сборка мебели и сопутствующие монтажные задачи на объекте по согласованному перечню.",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85",
+    scope: ["Сборка мебели", "Монтаж элементов интерьера", "Сопутствующие работы на объекте", "Проверка результата после сборки"],
+    note: "Возможность выполнения и состав работ уточняются по типу мебели, объёму и условиям на объекте."
   }
 } satisfies Record<string, {
   number: string; title: string; lead: string; image: string; scope: string[]; note: string;
@@ -58,12 +66,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <Link className="wordmark" href="/">FORMA<span>.</span></Link>
         <nav className="nav service-page-nav" aria-label="Навигация">
           <Link href="/#services">Услуги</Link>
-          <Link href="/#approach">Подход</Link>
-          <Link href="/#projects">Объекты</Link>
+          <Link href="/#about">Подход</Link>
+          <Link href="/#work">Объекты</Link>
         </nav>
         <div className="header-right">
           <span className="header-location"><i /> Москва и область</span>
-          <Link className="header-cta" href="/#contacts">Обсудить объект <span aria-hidden="true" className="arrow">↗</span></Link>
+          <Link className="header-cta" href="/#contact">Обсудить объект <span aria-hidden="true" className="arrow">↗</span></Link>
         </div>
       </header>
 
@@ -75,7 +83,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <p>{service.lead}</p>
           <Link className="service-page-cta" href="/#contacts">Обсудить задачу <span aria-hidden="true">↗</span></Link>
         </div>
-        <div className="service-page-index">{service.number} <span /> 03</div>
+        <div className="service-page-index">{service.number} <span /> 04</div>
       </section>
 
       <section className="service-page-content">
