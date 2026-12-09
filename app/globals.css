@@ -145,3 +145,66 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(min-width:1200px){.hero{min-height:740px}.hero-visual{height:590px}.services-showcase{grid-template-columns:.7fr 1.3fr}.service-feature{min-height:560px}}
 @media(max-width:700px){.hero-visual::before{background-size:33.333% 25%;opacity:.35}.service-feature{min-height:455px}.service-selector{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.service-choice{grid-template-columns:25px 1fr 16px;gap:7px;padding:17px 5px;border-bottom:1px solid var(--line)}.service-choice strong{font-size:clamp(16px,4.2vw,21px)}.service-choice .arrow-mark{font-size:14px}.service-choice.selected{padding-left:8px}.service-feature-info>p{max-width:320px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* FORMA motion direction — editorial entrance and a tactile 3D process presentation */
+@keyframes heroTextIn{from{opacity:0;transform:translate3d(0,28px,0);filter:blur(7px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes heroImageIn{from{opacity:0;transform:scale(1.09) rotate(-1deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes deckIn{from{opacity:0;transform:perspective(1100px) rotateY(-17deg) rotateX(7deg) translate3d(35px,24px,-80px)}to{opacity:1;transform:perspective(1100px) rotateY(-8deg) rotateX(2deg) translate3d(0,0,0)}}
+@keyframes orbitTurn{to{transform:rotate(360deg)}}
+@keyframes accentPulse{0%,100%{transform:scale(.85);opacity:.65}50%{transform:scale(1.2);opacity:1}}
+.hero-copy .overline{animation:heroTextIn .7s .05s both}
+.hero-copy h1{animation:heroTextIn .85s .16s both}
+.hero-copy .hero-lead{animation:heroTextIn .8s .28s both}
+.hero-copy .hero-actions{animation:heroTextIn .8s .4s both}
+.hero-copy .hero-footnote{animation:heroTextIn .8s .52s both}
+.hero-photo{animation:heroImageIn 1.3s cubic-bezier(.2,.7,.2,1) both}
+.hero-stamp{animation:heroTextIn .8s .55s both}
+.process-presentation{background:#242722;color:#f4f2eb;padding:112px 11.5% 105px;display:grid;grid-template-columns:.72fr 1.28fr;gap:8%;overflow:hidden;position:relative;isolation:isolate}
+.process-presentation:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000)}
+.process-heading{align-self:center;position:relative;z-index:2}
+.process-heading .section-index{color:#f26732}
+.process-heading h2{font-family:var(--display);font-size:clamp(54px,6.2vw,84px);line-height:.98;letter-spacing:-.075em;font-weight:500;margin:0}
+.process-heading h2 i{font-family:var(--serif);font-weight:500;color:var(--accent)}
+.process-heading>p{max-width:330px;font-size:11px;line-height:1.9;color:#b8bbb2;margin:25px 0 0}
+.process-stage{min-width:0;position:relative;perspective:1400px;padding:12px 0 0}
+.process-orbit{position:absolute;border:1px solid #ffffff1b;border-radius:50%;pointer-events:none;aspect-ratio:1}
+.process-orbit-one{width:430px;max-width:90%;right:-5%;top:-12%;animation:orbitTurn 36s linear infinite}
+.process-orbit-two{width:300px;max-width:65%;right:10%;top:7%;border-style:dashed;animation:orbitTurn 48s linear infinite reverse}
+.process-deck{position:relative;width:min(100%,570px);margin:0 auto;transform-style:preserve-3d;animation:deckIn .8s cubic-bezier(.2,.75,.2,1) both}
+.process-slide-shadow{position:absolute;inset:8% -5% -7% 9%;background:#0008;filter:blur(28px);transform:translateZ(-65px) rotateY(-8deg)}
+.process-slide{aspect-ratio:1.28/1;position:relative;overflow:hidden;padding:22px 25px;background:linear-gradient(135deg,#e9e7df 0%,#d1d0c8 100%);color:#242722;box-shadow:0 32px 80px #0005;transform:rotateY(-8deg) rotateX(2deg);transform-style:preserve-3d;border:1px solid #ffffffa6}
+.process-slide:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffffff70,transparent 40%,#0000000c 100%)}
+.process-slide-top,.process-slide-bottom{position:relative;z-index:3;display:flex;justify-content:space-between;gap:12px;font-size:7px;letter-spacing:.13em;font-weight:800;color:#777970}
+.process-slide-art{position:absolute;inset:12% 8% 12%;transform-style:preserve-3d;perspective:800px}
+.process-art-plane{position:absolute;width:52%;height:62%;left:25%;top:17%;border:1px solid #20212455;transform-style:preserve-3d;box-shadow:15px 20px 35px #20212416}
+.plane-back{background:#f26732;transform:translate3d(45px,-28px,-70px) rotate(-13deg);opacity:.85}
+.plane-mid{background:#a9aaa2;transform:translate3d(18px,-10px,-30px) rotate(-13deg)}
+.plane-front{background:linear-gradient(145deg,#f8f6ef,#c9c9c0);transform:translate3d(-12px,12px,25px) rotate(-13deg);display:grid;place-items:center}
+.plane-front span{font-family:var(--display);font-size:clamp(65px,9vw,115px);font-weight:800;letter-spacing:-.1em;color:#2427221b}
+.process-art-axis{position:absolute;background:#f26732;opacity:.8;transform:translateZ(70px)}
+.axis-x{height:1px;width:80%;left:10%;top:50%}.axis-y{width:1px;height:90%;left:50%;top:5%}
+.process-art-dot{position:absolute;width:9px;height:9px;background:#f26732;border-radius:50%;left:72%;top:25%;transform:translateZ(100px);animation:accentPulse 2.8s ease-in-out infinite;box-shadow:0 0 0 7px #f2673220}
+.process-slide-bottom{position:absolute;bottom:22px;left:25px;right:25px;align-items:end}
+.process-slide-bottom strong{font-family:var(--display);font-size:clamp(17px,2.4vw,27px);letter-spacing:-.05em;color:#242722;font-weight:600}
+.process-caption{position:relative;z-index:2;display:flex;align-items:end;justify-content:space-between;gap:25px;padding:35px 2px 22px}
+.process-kicker{font-size:7px;letter-spacing:.16em;font-weight:800;color:#f26732}
+.process-caption h3{font-family:var(--display);font-size:clamp(34px,4vw,48px);font-weight:500;letter-spacing:-.065em;margin:8px 0}
+.process-caption h3 span{color:#f26732}
+.process-caption p{font-size:10px;line-height:1.8;color:#b8bbb2;max-width:390px;margin:0}
+.process-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.process-counter{font-size:10px;font-weight:700;color:#f26732;margin-right:8px;white-space:nowrap}
+.process-counter i{font-style:normal;color:#777a73}
+.process-controls button{width:38px;height:38px;border:1px solid #ffffff45;background:transparent;color:#fff;font-size:17px;cursor:pointer;transition:background .2s,border-color .2s}
+.process-controls button:hover{background:#f26732;border-color:#f26732}
+.process-progress{display:flex;gap:7px;position:relative;z-index:2}
+.process-progress button{height:3px;flex:1;border:0;padding:0;background:#ffffff30;cursor:pointer}
+.process-progress button span{display:block;width:0;height:100%;background:#f26732;transition:width .35s}
+.process-progress button.is-active span{width:100%}
+.work-card,.service-feature{transform-style:preserve-3d}
+.work-card{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.work-card:hover{transform:perspective(900px) rotateX(1deg) rotateY(-1deg) translateY(-5px)}
+.service-feature:hover{box-shadow:0 22px 50px #20212418}
+@media(max-width:900px){.process-presentation{grid-template-columns:1fr;gap:45px;padding:85px 7%}.process-heading>p{max-width:440px}.process-stage{max-width:700px;width:100%;margin:auto}.process-orbit-one{right:0}.process-caption{padding-top:28px}}
+@media(max-width:700px){.process-presentation{padding:75px 6% 70px;gap:32px}.process-heading h2{font-size:clamp(53px,11vw,72px)}.process-slide{padding:15px 16px}.process-slide-top,.process-slide-bottom{font-size:6px}.process-slide-bottom{left:16px;right:16px;bottom:15px}.process-slide-bottom strong{font-size:18px}.process-caption{align-items:flex-start;flex-direction:column;gap:20px;padding:25px 0 18px}.process-caption h3{font-size:36px}.process-caption p{font-size:9px}.process-controls{align-self:flex-end;margin-top:-3px}.process-controls button{width:35px;height:35px}.process-orbit-one{width:270px;top:-8%}.process-orbit-two{width:190px;top:10%}.process-art-plane{width:58%;height:58%;left:20%;top:20%}.process-art-dot{left:75%;top:24%}}
+@media(prefers-reduced-motion:reduce){.process-orbit,.process-art-dot{animation:none}.hero-copy .overline,.hero-copy h1,.hero-copy .hero-lead,.hero-copy .hero-actions,.hero-copy .hero-footnote,.hero-photo,.hero-stamp{animation:none}}
