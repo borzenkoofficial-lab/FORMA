@@ -167,3 +167,10 @@ button,a{-webkit-tap-highlight-color:transparent}
  .service-scope-row h3{font-size:24px}
  .service-page-bottom{padding:80px 6%;grid-template-columns:1fr;gap:35px}
 }
+
+.contact-form label.file-field input{display:block;width:100%;margin-top:12px;padding:13px;border:1px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.035);color:rgba(255,255,255,.75);font:inherit;font-size:11px}
+.contact-form .consent-field{display:flex;align-items:flex-start;gap:11px;text-transform:none;letter-spacing:0;font-size:11px;line-height:1.6;color:rgba(255,255,255,.65)}
+.contact-form .consent-field input{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:var(--orange)}
+.contact-form .honeypot{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.form-error{padding:12px 14px;border-left:2px solid #e85d36;background:rgba(232,93,54,.09);color:#ffc1ad;font-size:11px;line-height:1.6}
+.submit-button:disabled{opacity:.55;cursor:wait;transform:none}
