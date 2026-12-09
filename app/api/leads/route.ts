@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   const name = clean(form.get("name"), 80);
   const phone = clean(form.get("phone"), 30);
   const service = clean(form.get("service"), 100);
-  const message = clean(form.get("message"), 3000);
+  const message = clean(form.get("message"), 500);
   const consent = form.get("consent") === "yes";
 
   if (name.length < 2 || phone.length < 7 || !service || !consent) {
@@ -72,7 +72,7 @@ export async function POST(request: Request) {
 
     if (hasAttachment) {
       telegramForm.set("document", attachment, attachment.name);
-      telegramForm.set("caption", `Материалы к заявке: ${name}, ${phone}`);
+      telegramForm.set("caption", text.slice(0, 1024));
     }
 
     const telegramResponse = await fetch(`https://api.telegram.org/bot${token}/${endpoint}`, {
