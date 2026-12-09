@@ -43,6 +43,24 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeService, setActiveService] = useState(0);
   const [formSent, setFormSent] = useState(false);
+  const [formSending, setFormSending] = useState(false);
+  const [formError, setFormError] = useState("");
+
+  async function handleLeadSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setFormSending(true);
+    setFormError("");
+    try {
+      const response = await fetch("/api/leads", { method: "POST", body: new FormData(event.currentTarget) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Не удалось отправить заявку. Попробуйте ещё раз.");
+      setFormSent(true);
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : "Ошибка отправки. Попробуйте ещё раз.");
+    } finally {
+      setFormSending(false);
+    }
+  }
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -152,17 +170,21 @@ export default function Home() {
           <p className="contact-copy">Расскажите, что нужно сделать. Можно сразу приложить фотографии или план — так мы быстрее поймём задачу.</p>
           <div className="contact-location"><span className="location-dot" /> МОСКВА И МОСКОВСКАЯ ОБЛАСТЬ</div>
         </div>
-        <form className="contact-form" onSubmit={(event) => { event.preventDefault(); setFormSent(true); }}>
+        <form className="contact-form" onSubmit={handleLeadSubmit}>
           {formSent ? (
-            <div className="form-success"><span>✓</span><h3>ЗАЯВКА ПОДГОТОВЛЕНА</h3><p>Форма пока работает в демонстрационном режиме. Подключим отправку заявок на следующем этапе.</p><button type="button" onClick={() => setFormSent(false)}>Заполнить ещё раз</button></div>
+            <div className="form-success"><span>✓</span><h3>ЗАЯВКА ОТПРАВЛЕНА</h3><p>Данные переданы команде FORMA. Мы свяжемся с вами по указанному телефону.</p><button type="button" onClick={() => setFormSent(false)}>Отправить ещё одну заявку</button></div>
           ) : (
             <>
-              <label>КАК К ВАМ ОБРАЩАТЬСЯ<input required name="name" placeholder="Ваше имя" /></label>
-              <label>ТЕЛЕФОН<input required name="phone" type="tel" placeholder="+7 (___) ___-__-__" /></label>
-              <label>ЧТО НУЖНО СДЕЛАТЬ<select name="service" defaultValue=""><option value="" disabled>Выберите направление</option><option>Демонтаж</option><option>Электромонтаж</option><option>Отделочные работы</option><option>Несколько видов работ</option><option>Другое</option></select></label>
-              <label>КОРОТКО О ЗАДАЧЕ<textarea name="message" rows={3} placeholder="Адрес, площадь, сроки и детали объекта" /></label>
-              <button className="submit-button" type="submit">Отправить заявку <ArrowUpRight /></button>
-              <p className="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Политика конфиденциальности будет добавлена перед запуском.</p>
+              <label>КАК К ВАМ ОБРАЩАТЬСЯ<input required name="name" minLength={2} maxLength={80} placeholder="Ваше имя" autoComplete="name" /></label>
+              <label>ТЕЛЕФОН<input required name="phone" type="tel" maxLength={30} placeholder="+7 (___) ___-__-__" autoComplete="tel" /></label>
+              <label>ЧТО НУЖНО СДЕЛАТЬ<select name="service" defaultValue="" required><option value="" disabled>Выберите направление</option><option>Демонтаж</option><option>Электромонтаж</option><option>Отделочные работы</option><option>Несколько видов работ</option><option>Другое</option></select></label>
+              <label>КОРОТКО О ЗАДАЧЕ<textarea name="message" rows={3} maxLength={3000} placeholder="Адрес, площадь, сроки и детали объекта" /></label>
+              <label className="file-field">ФОТОГРАФИИ ИЛИ ПЛАН ОБЪЕКТА<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" /></label>
+              <label className="honeypot" aria-hidden="true">Не заполняйте это поле<input name="website" tabIndex={-1} autoComplete="off" /></label>
+              <label className="consent-field"><input type="checkbox" name="consent" value="yes" required /> <span>Согласен(на) на обработку персональных данных для ответа на заявку.</span></label>
+              {formError && <p className="form-error" role="alert">{formError}</p>}
+              <button className="submit-button" type="submit" disabled={formSending}>{formSending ? "Отправляем…" : "Отправить заявку"} <ArrowUpRight /></button>
+              <p className="form-note">Не прикладывайте документы с платёжными данными и другой конфиденциальной информацией. Перед публичным запуском добавим политику оператора с его юридическими реквизитами.</p>
             </>
           )}
         </form>
