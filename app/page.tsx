@@ -9,6 +9,13 @@ const services = [
   { number: "04", slug: "sborka", title: "Монтаж и сборка", lead: "Выполняем монтажные задачи и сборку на объекте.", detail: "Сборка мебели и сопутствующие работы по согласованному перечню.", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85", tags: ["Сборка мебели", "Монтаж", "Работы на объекте"] }
 ];
 
+const processSlides = [
+  { number: "01", title: "Осмотр", kicker: "СНАЧАЛА РАЗБИРАЕМСЯ", copy: "Выезжаем на объект, изучаем задачу и фиксируем исходные условия.", side: "ОБЪЕКТ / АНАЛИЗ", mark: "01" },
+  { number: "02", title: "Подготовка", kicker: "ПЛАНИРУЕМ ПРОЦЕСС", copy: "Согласовываем состав работ, последовательность этапов и организацию площадки.", side: "ПЛАН / РЕСУРСЫ", mark: "02" },
+  { number: "03", title: "Выполнение", kicker: "РАБОТАЕМ НА ОБЪЕКТЕ", copy: "Выполняем согласованный объём работ и держим связь по ходу процесса.", side: "КОМАНДА / ДЕЙСТВИЕ", mark: "03" },
+  { number: "04", title: "Контроль", kicker: "ПРОВЕРЯЕМ РЕЗУЛЬТАТ", copy: "Проверяем выполненные этапы и передаём результат заказчику.", side: "КАЧЕСТВО / СДАЧА", mark: "04" }
+];
+
 const projects = [
   { title: "Демонтаж помещений", type: "ДЕМОНТАЖ", image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1500&q=85" },
   { title: "Подготовка основания", type: "ПОДГОТОВКА", image: "https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=1000&q=85" },
@@ -19,7 +26,7 @@ function Arrow() { return <span aria-hidden="true" className="arrow-mark">↗</s
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeService, setActiveService] = useState(0);
+  const [activeService, setActiveService] = useState(0);\n  const [activeSlide, setActiveSlide] = useState(0);
   const [formSent, setFormSent] = useState(false);
   const [formSending, setFormSending] = useState(false);
   const [formError, setFormError] = useState("");
@@ -39,7 +46,7 @@ export default function Home() {
   }
 
   const closeMenu = () => setMenuOpen(false);
-  const active = services[activeService];
+  const active = services[activeService];\n  const slide = processSlides[activeSlide];\n  const moveSlide = (direction: number) => setActiveSlide((current) => (current + direction + processSlides.length) % processSlides.length);
 
   return (
     <main>
@@ -70,6 +77,43 @@ export default function Home() {
       <section className="intro-band">
         <p>НЕ ПОСРЕДНИКИ.<br/><em>НЕ ПЕРЕДАЁМ ЗАКАЗЫ.</em></p>
         <div><span className="intro-line" /><p>Вы общаетесь напрямую с командой, которая оценивает объём, организует процесс и выполняет работу на объекте.</p></div>
+      </section>
+
+      <section className="process-presentation" aria-labelledby="process-title">
+        <div className="process-heading">
+          <span className="section-index">01 / КАК МЫ РАБОТАЕМ</span>
+          <h2 id="process-title">От задачи<br/><i>к результату.</i></h2>
+          <p>Четыре понятных этапа — от первого знакомства с объектом до проверки выполненных работ.</p>
+        </div>
+        <div className="process-stage">
+          <div className="process-orbit process-orbit-one" />
+          <div className="process-orbit process-orbit-two" />
+          <div className="process-deck" key={slide.number}>
+            <div className="process-slide-shadow" />
+            <article className="process-slide">
+              <div className="process-slide-top"><span>FORMA / WORKFLOW</span><span>{slide.side}</span></div>
+              <div className="process-slide-art" aria-hidden="true">
+                <div className="process-art-plane plane-back" />
+                <div className="process-art-plane plane-mid" />
+                <div className="process-art-plane plane-front"><span>{slide.mark}</span></div>
+                <div className="process-art-axis axis-x" /><div className="process-art-axis axis-y" />
+                <div className="process-art-dot" />
+              </div>
+              <div className="process-slide-bottom"><span>ЭТАП {slide.number} / 04</span><strong>{slide.title}</strong><span>МОСКВА · FORMA</span></div>
+            </article>
+          </div>
+          <div className="process-caption">
+            <div><span className="process-kicker">{slide.kicker}</span><h3>{slide.title}<span>.</span></h3><p>{slide.copy}</p></div>
+            <div className="process-controls">
+              <span className="process-counter">0{activeSlide + 1}<i> / 04</i></span>
+              <button type="button" onClick={() => moveSlide(-1)} aria-label="Предыдущий этап">←</button>
+              <button type="button" onClick={() => moveSlide(1)} aria-label="Следующий этап">→</button>
+            </div>
+          </div>
+          <div className="process-progress" aria-label="Выбор этапа">
+            {processSlides.map((item, index) => <button key={item.number} type="button" className={index === activeSlide ? "is-active" : ""} onClick={() => setActiveSlide(index)} aria-label={`Этап ${item.number}: ${item.title}`}><span /></button>)}
+          </div>
+        </div>
       </section>
 
       <section className="services-section section-wrap" id="services">
