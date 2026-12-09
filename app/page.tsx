@@ -122,7 +122,7 @@ export default function Home() {
         <div className="statement-top"><span>02 / НАШ ПОДХОД</span><span>FORMA — РАБОТАЕМ ЛИЧНО</span></div>
         <p className="statement-label">НЕ АГРЕГАТОР. НЕ ПОСРЕДНИК.</p>
         <h2>ВЫ ЗНАЕТЕ,<br />КТО <em>ДЕЛАЕТ</em><br />ВАШ ОБЪЕКТ<span>.</span></h2>
-        <div className="statement-bottom"><p>Мы — частная бригада. Сами выезжаем на объект, оцениваем объём работ, организуем процесс и выполняем задачи своей командой.</p><a href="#contacts" className="statement-link">ПОЗНАКОМИТЬСА И ОБСУДИТЬ ОБЪЕКТ <ArrowUpRight /></a></div>
+        <div className="statement-bottom"><p>Мы — частная бригада. Сами выезжаем на объект, оцениваем объём работ, организуем процесс и выполняем задачи своей командой.</p><a href="#contacts" className="statement-link">ПОЗНАКОМИТЬСЯ И ОБСУДИТЬ ОБЪЕКТ <ArrowUpRight /></a></div>
       </section>
 
       <section className="section projects-section" id="projects">
