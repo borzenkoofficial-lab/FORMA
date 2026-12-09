@@ -4,8 +4,9 @@ import { useState, type FormEvent } from "react";
 
 const services = [
   { number: "01", slug: "demontazh", title: "Демонтаж", lead: "Аккуратно разбираем то, что должно уступить место новому.", detail: "Стяжка, бетон, стены, перегородки и полный демонтаж отделки.", image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85", tags: ["Бетон и стяжка", "Стены и перегородки", "Демонтаж отделки"] },
-  { number: "02", slug: "elektromontazh", title: "Электромонтаж", lead: "Продумываем и выполняем инженерную часть пространства.", detail: "Кабельные линии, электрощиты, розетки и освещение.", image: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1400&q=85", tags: ["Кабельные линии", "Электрощиты", "Освещение"] },
-  { number: "03", slug: "otdelka", title: "Отделка", lead: "Доводим помещение до чистого, аккуратного результата.", detail: "Подготовка поверхностей, покраска и укладка напольных покрытий.", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85", tags: ["Подготовка", "Покраска", "Напольные покрытия"] }
+  { number: "02", slug: "stroitelstvo", title: "Строительные работы", lead: "Берём в работу согласованный комплекс строительных задач.", detail: "Общестроительные и монтажные работы по составу проекта.", image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=85", tags: ["Общестроительные работы", "Монтаж", "Подготовка объекта"] },
+  { number: "03", slug: "otdelka", title: "Отделка", lead: "Доводим помещение до чистого, аккуратного результата.", detail: "Подготовка поверхностей, покраска и укладка напольных покрытий.", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85", tags: ["Подготовка", "Покраска", "Напольные покрытия"] },
+  { number: "04", slug: "sborka", title: "Монтаж и сборка", lead: "Выполняем монтажные задачи и сборку на объекте.", detail: "Сборка мебели и сопутствующие работы по согласованному перечню.", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85", tags: ["Сборка мебели", "Монтаж", "Работы на объекте"] }
 ];
 
 const projects = [
@@ -55,7 +56,7 @@ export default function Home() {
         <div className="hero-copy">
           <div className="overline"><span className="overline-dot" /> СТРОИТЕЛЬНАЯ КОМАНДА / МОСКВА</div>
           <h1>Пространство<br />начинается <i>с дела.</i></h1>
-          <p className="hero-lead">Демонтаж, электромонтаж и отделочные работы. Работаем своей командой — от первого осмотра до завершения работ.</p>
+          <p className="hero-lead">Демонтаж, строительные и отделочные работы, монтаж и сборка. Работаем своей командой — от первого осмотра до завершения работ.</p>
           <div className="hero-actions"><a className="button-primary" href="#contact">Обсудить задачу <Arrow /></a><a className="quiet-link" href="#services">Наши направления <span>↓</span></a></div>
           <div className="hero-footnote"><span>01 — 03</span><span>СВОЯ БРИГАДА. ПРЯМОЙ КОНТАКТ.</span></div>
         </div>
@@ -72,7 +73,7 @@ export default function Home() {
       </section>
 
       <section className="services-section section-wrap" id="services">
-        <div className="section-top"><div><span className="section-index">01 / НАПРАВЛЕНИЯ</span><h2>Что мы<br/><i>делаем.</i></h2></div><p className="section-note">Три основных направления.<br/>Один принцип — отвечать за свою работу.</p></div>
+        <div className="section-top"><div><span className="section-index">01 / НАПРАВЛЕНИЯ</span><h2>Что мы<br/><i>делаем.</i></h2></div><p className="section-note">Основные направления нашей работы.<br/>Один принцип — отвечать за результат.</p></div>
         <div className="services-showcase">
           <div className="service-selector">
             {services.map((service, index) => <button key={service.number} className={activeService === index ? "service-choice selected" : "service-choice"} onMouseEnter={() => setActiveService(index)} onFocus={() => setActiveService(index)} onClick={() => setActiveService(index)}><span>{service.number}</span><strong>{service.title}</strong><Arrow /></button>)}
@@ -93,8 +94,8 @@ export default function Home() {
       </section>
 
       <section className="work-section section-wrap" id="work">
-        <div className="section-top"><div><span className="section-index">03 / ПРАКТИКА</span><h2>Работа<br/><i>в деталях.</i></h2></div><p className="section-note">Здесь будет портфолио реальных объектов<br/>и фотографий нашей команды.</p></div>
-        <div className="work-grid">{projects.map((project, index) => <article className={"work-card work-card-" + index} key={project.title}><div className="work-image" style={{ backgroundImage: "url('" + project.image + "')" }}><span>0{index + 1}</span></div><div className="work-meta"><span>{project.type}</span><span>ПРИМЕР НАПРАВЛЕНИЯ</span></div><h3>{project.title}</h3></article>)}</div>
+        <div className="section-top"><div><span className="section-index">03 / ПРАКТИКА</span><h2>Работа<br/><i>в деталях.</i></h2></div><p className="section-note">Показываем ход работ, детали<br/>и реальные объекты команды.</p></div>
+        <div className="work-grid">{projects.map((project, index) => <article className={"work-card work-card-" + index} key={project.title}><div className="work-image" style={{ backgroundImage: "url('" + project.image + "')" }}><span>0{index + 1}</span></div><div className="work-meta"><span>{project.type}</span><span>ВИЗУАЛЬНЫЙ ПРИМЕР</span></div><h3>{project.title}</h3></article>)}</div>
         <p className="work-disclaimer">Изображения используются как временные визуальные материалы и не являются подтверждением выполненных FORMA объектов. Перед публикацией заменим их реальными фотографиями.</p>
       </section>
 
